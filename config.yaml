@@ -1,0 +1,20 @@
+# SafeLearn Prototype Configuration
+# Targets and thresholds are defined here before measurement.
+
+seed: 42
+suite_size: 6
+k_repeats: 3
+tolerance: 0.0
+determinism_runs: 20
+classifier_test_split: 0.30
+sim_rounds: 10
+
+thresholds:
+  min_escape_reduction: 0.90
+  min_noise_malicious_recall: 0.90
+  max_genuine_false_reject: 0.10
+  min_genuine_acceptance: 0.60
+  max_flaky_rate: 0.05
+  max_gate_latency_ms: 600000
+  min_classifier_accuracy: 0.85
+  min_determinism_rate: 0.95

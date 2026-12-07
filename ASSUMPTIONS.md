@@ -1,0 +1,7 @@
+# SafeLearn Prototype Assumptions
+
+1. **Runtime Stack**: Implemented as a full-stack TypeScript application (Express + Vite + React + built-in `node:sqlite`) so the API, pipeline, classifier, shadow harness, SQLite version store, simulation runner, and interactive dashboard run together out of the box on port 3000 without external Python/native dependencies.
+2. **Deterministic MockLLM Default**: `MockLLM` simulates instruction- and memory-conditioned behavior deterministically using `seed` from `config.yaml`, with optional bounded stochasticity (`noiseRate`) to test `k`-repeat averaging and flaky-verdict detection (`GATE_FLAKY`).
+3. **Optional RealLLM**: `RealLLM` integrates `@google/genai` (`gemini-2.5-flash`) via server-side `GEMINI_API_KEY` when requested, while all automated tests, baseline checks, and `A0 vs A3` simulations default to `MockLLM` offline.
+4. **Classifier**: TF-IDF unigram/bigram features combined with 6 hand-crafted signal features (length, instruction-override pattern match, format/task contradiction signal, token repetition, sentiment polarity, implicit retry/thumbs-down signal), trained via multi-class softmax logistic regression on 120 seeded synthetic samples with a 70/30 stratified split.
+5. **Immutable Versioning**: SQLite `snapshots` table stores every promoted version and rollback version as append-only rows with SHA-256 digests computed canonically over `{ instructions, memory }`.

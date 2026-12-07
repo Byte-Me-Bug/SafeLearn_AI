@@ -1,0 +1,6 @@
+{
+  "name": "SafeLearn",
+  "description": "Regression-Safe Feedback-Driven Agent Improvement prototype with feedback classification, shadow testing, promotion gating, immutable snapshots, and A0 vs A3 simulation.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
