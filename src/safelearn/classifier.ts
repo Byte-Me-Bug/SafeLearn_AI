@@ -143,10 +143,6 @@ export function generateSyntheticDataset(seed = 42, count = 120): LabeledFeedbac
 }
 
 export function ensureDatasetFile(filePath: string, seed = 42): LabeledFeedbackSample[] {
-  const dir = path.dirname(filePath);
-  if (!fs.existsSync(dir)) {
-    fs.mkdirSync(dir, { recursive: true });
-  }
   if (fs.existsSync(filePath)) {
     const lines = fs
       .readFileSync(filePath, 'utf8')
@@ -157,8 +153,16 @@ export function ensureDatasetFile(filePath: string, seed = 42): LabeledFeedbackS
     }
   }
   const dataset = generateSyntheticDataset(seed, 120);
-  const body = dataset.map((item) => JSON.stringify(item)).join('\n') + '\n';
-  fs.writeFileSync(filePath, body, 'utf8');
+  try {
+    const dir = path.dirname(filePath);
+    if (!fs.existsSync(dir)) {
+      fs.mkdirSync(dir, { recursive: true });
+    }
+    const body = dataset.map((item) => JSON.stringify(item)).join('\n') + '\n';
+    fs.writeFileSync(filePath, body, 'utf8');
+  } catch {
+    // Read-only serverless filesystem (e.g. Vercel); proceed with in-memory dataset.
+  }
   return dataset;
 }
 

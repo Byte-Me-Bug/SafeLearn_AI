@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import { createInitialAgentState } from './agent';
@@ -57,7 +58,10 @@ export class SafeLearnStore {
   private readonly db: DatabaseSync;
 
   constructor(dbPath?: string) {
-    const resolved = dbPath ?? path.resolve(process.cwd(), 'data', 'safelearn.db');
+    const defaultDir = process.env.VERCEL
+      ? os.tmpdir()
+      : path.resolve(process.cwd(), 'data');
+    const resolved = dbPath ?? path.join(defaultDir, 'safelearn.db');
     if (resolved !== ':memory:') {
       const dir = path.dirname(resolved);
       if (!fs.existsSync(dir)) {
